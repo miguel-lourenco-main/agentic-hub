@@ -45,6 +45,8 @@ export interface AgentFilters {
   sort: SortKey;
 }
 
+// Parses URL params leniently: anything unrecognised falls back to the default
+// so a hand-edited or stale link never produces an invalid filter state.
 function parseFilters(params: URLSearchParams | null): AgentFilters {
   const category = params?.get("category") || ALL_CATEGORIES;
   const priceRaw = params?.get("price");
@@ -62,6 +64,7 @@ function parseFilters(params: URLSearchParams | null): AgentFilters {
   return { category, price, minRating, sort };
 }
 
+/** Returns a new filtered and sorted array; the input list is not mutated. */
 export function applyAgentFilters(
   list: Agent[],
   { category, price, minRating, sort }: AgentFilters
@@ -92,6 +95,8 @@ export function useAgentFilters() {
     [paramString]
   );
 
+  // Writes changed filters back to the URL. Defaults are removed from the query
+  // string so the canonical URL stays clean. replace() avoids a history entry per tweak.
   const update = useCallback(
     (patch: Partial<AgentFilters>) => {
       const next = { ...filters, ...patch };

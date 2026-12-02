@@ -2,6 +2,7 @@
 // exported, so build-time HTML must match client hydration — never use
 // Math.random() or Date.now() when generating demo data.
 
+// Deterministic multiply/rotate string hash, reduced to an unsigned 32-bit seed.
 function hashString(input: string): number {
   let h = 1779033703 ^ input.length;
   for (let i = 0; i < input.length; i++) {
@@ -11,6 +12,7 @@ function hashString(input: string): number {
   return h >>> 0;
 }
 
+// mulberry32: small fast PRNG; returns floats in [0, 1) from a 32-bit seed.
 function mulberry32(seed: number): () => number {
   let a = seed;
   return () => {
@@ -22,6 +24,7 @@ function mulberry32(seed: number): () => number {
   };
 }
 
+/** Returns a PRNG that yields the same sequence every time for the same key. */
 export function seededRandom(key: string): () => number {
   return mulberry32(hashString(key));
 }

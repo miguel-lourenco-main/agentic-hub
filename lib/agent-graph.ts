@@ -30,6 +30,7 @@ const CATEGORY_ORDER = [
   "Research",
 ];
 
+// Component-wise linear interpolation between two RGB triples (t in 0..1).
 function lerp3(
   a: [number, number, number],
   b: [number, number, number],
@@ -50,6 +51,7 @@ export function getAgentGraph(): AgentGraph {
 
   const n = agents.length;
   const golden = Math.PI * (3 - Math.sqrt(5));
+  // Normalises node size against the most-reviewed agent (see `weight` below).
   const maxReviews = Math.max(...agents.map((a) => a.reviewCount));
 
   const nodes: GraphNode[] = agents.map((agent, i) => {
@@ -60,6 +62,7 @@ export function getAgentGraph(): AgentGraph {
     const x = Math.cos(theta) * r;
     const z = Math.sin(theta) * r;
 
+    // Unknown categories fall back to index 0 (first palette stop).
     const catIndex = Math.max(0, CATEGORY_ORDER.indexOf(agent.category));
     const t = catIndex / (CATEGORY_ORDER.length - 1);
     // gold -> violet across categories keeps it on-brand with variety
@@ -106,6 +109,7 @@ export function getAgentGraph(): AgentGraph {
   return cached;
 }
 
+/** Index into `getAgentGraph().nodes` for an agent id, or -1 if not found. */
 export function findNodeIndexById(id: string): number {
   return getAgentGraph().nodes.findIndex((n) => n.id === id);
 }
