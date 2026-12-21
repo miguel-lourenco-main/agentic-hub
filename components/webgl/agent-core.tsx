@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import type { StrikeEvent, HoverEvent } from "./agent-core-gl";
 import AgentCoreStatic from "./agent-core-static";
 
+// three.js touches window/WebGL at import time, so the GL scene is client-only.
 const AgentCoreGL = dynamic(() => import("./agent-core-gl"), {
   ssr: false,
   loading: () => null,

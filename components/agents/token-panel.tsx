@@ -13,7 +13,9 @@ import { cn, formatInt } from "@/lib/utils"
 export function TokenPanel({ agent }: { agent: Agent }) {
   const history = getPriceHistory(agent)
   const first = history[0]?.v ?? agent.investment.pricePerShare
+  // 30-day change, measured from the first point of the mock price series.
   const changePct = ((agent.investment.pricePerShare - first) / first) * 100
+  // No holder data exists yet; estimate holders from market cap as a placeholder.
   const holders = Math.round(agent.investment.marketCap / 1850)
 
   const rows = [

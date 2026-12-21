@@ -9,6 +9,7 @@ import { categoryAccentColor, getCategoryTheme } from "@/lib/category-theme";
 import type { Agent } from "@/lib/interfaces";
 import { useCallback, useMemo, useRef, useState } from "react";
 
+// Number of cards revealed per infinite-scroll step.
 const BATCH = 9;
 
 export function AllAgentsGridSection() {

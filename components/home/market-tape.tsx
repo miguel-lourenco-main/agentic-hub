@@ -27,12 +27,14 @@ function TapeItem({ event }: { event: ActivityEvent }) {
 }
 
 function Row({ events, reverse }: { events: ActivityEvent[]; reverse?: boolean }) {
+  // Marquee: two identical copies back to back, so the loop restarts without a visible jump.
   return (
     <div
       className="group flex gap-[var(--gap)] overflow-hidden py-3"
       style={{ "--gap": "2.5rem", "--duration": "55s" } as CSSProperties}
     >
       {[0, 1].map((copy) => (
+        // The duplicate copy is hidden from assistive tech.
         <div
           key={copy}
           aria-hidden={copy === 1}
@@ -51,6 +53,7 @@ function Row({ events, reverse }: { events: ActivityEvent[]; reverse?: boolean }
 }
 
 export function MarketTape() {
+  // Two rows of activity: the default feed on top, a second seeded feed scrolling in reverse below.
   const top = getActivityFeed(undefined, 14);
   const bottom = getActivityFeed("global-2", 14);
 

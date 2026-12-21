@@ -99,6 +99,7 @@ export default function AgentCoreGL({
       powerPreference: "high-performance",
     });
     renderer.setClearColor(0x000000, 0);
+    // Cap pixel ratio to bound fill cost on high-density screens.
     const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
     renderer.setPixelRatio(dpr);
     renderer.domElement.style.width = "100%";
@@ -171,6 +172,7 @@ export default function AgentCoreGL({
     core.add(points);
 
     // ---- edges ----
+    // Edges are drawn at ~22% of their endpoint colors so the wireframe stays subtle.
     const eCount = graph.edges.length;
     const ePos = new Float32Array(eCount * 6);
     const eCol = new Float32Array(eCount * 6);
@@ -223,6 +225,7 @@ export default function AgentCoreGL({
       core.add(sp);
       rings.push({ sprite: sp, mat, t: 0, active: false });
     }
+    // Reuse an idle ring; if all are busy, recycle the first one.
     function spawnRing(pos: THREE.Vector3, color: THREE.Color) {
       const r = rings.find((x) => !x.active) ?? rings[0]!;
       r.active = true;
@@ -266,6 +269,8 @@ export default function AgentCoreGL({
       active.color.setRGB(nd.color[0], nd.color[1], nd.color[2]);
       tracerMat.color.copy(active.color);
 
+      // Roughly 38% of strikes are investments; amounts use the same seeded RNG so
+      // the hero output is reproducible.
       const type: "hire" | "invest" = strikeRand() > 0.62 ? "invest" : "hire";
       const amount =
         type === "invest"
@@ -330,8 +335,10 @@ export default function AgentCoreGL({
     const tick = () => {
       raf = requestAnimationFrame(tick);
       const now = performance.now();
+      // Clamp dt so a long gap (e.g. backgrounded tab) doesn't jump animations.
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
+      // Keep the rAF loop alive but skip all work while hidden or off-screen.
       if (!visible || !onscreen) return;
 
       // spin core, ease tilt parent

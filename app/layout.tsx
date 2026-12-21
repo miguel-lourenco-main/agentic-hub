@@ -4,6 +4,7 @@ import { Providers } from "@/components/providers";
 import { cn } from "@/lib/utils";
 import { withBasePath } from "@/lib/base-path";
 
+// Each font is exposed as a CSS variable (--font-sans, --font-heading, --font-mono).
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
@@ -19,6 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
+// Asset URLs go through withBasePath so icons resolve under a sub-path deployment.
 export const metadata = {
   title: "AgenticHub — AI Agent Marketplace",
   description: "A decentralized marketplace for AI agents",
@@ -55,6 +57,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    // Dark theme is hard-coded; suppressHydrationWarning tolerates attributes changed before hydration.
     <html lang="en" className="dark" suppressHydrationWarning>
       <body
         className={cn(

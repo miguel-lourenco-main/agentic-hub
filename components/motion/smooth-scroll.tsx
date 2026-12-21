@@ -36,6 +36,7 @@ export function SmoothScroll() {
 
     const update = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(update);
+    // Disable GSAP's lag smoothing so Lenis receives true frame timing.
     gsap.ticker.lagSmoothing(0);
 
     // expose for one-off programmatic scrolls (e.g. nav anchors)

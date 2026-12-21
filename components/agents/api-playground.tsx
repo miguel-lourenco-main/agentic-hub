@@ -15,6 +15,7 @@ const buildSampleRequest = (agent: Agent) =>
     2
   )
 
+// Canned response shaped like the real API; nothing is sent over the network.
 const buildSampleResponse = (agent: Agent) =>
   JSON.stringify(
     {
@@ -44,6 +45,7 @@ export function ApiPlayground({ agent }: { agent: Agent }) {
   const handleSend = () => {
     setIsSending(true)
     setResponse(null)
+    // Simulated latency: reply with the canned response after 800ms.
     timerRef.current = setTimeout(() => {
       setResponse(buildSampleResponse(agent))
       setIsSending(false)

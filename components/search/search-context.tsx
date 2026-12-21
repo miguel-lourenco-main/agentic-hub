@@ -9,6 +9,7 @@ type SearchUIContextValue = {
   setIsTransitioning: (v: boolean) => void;
 };
 
+// Shared header/search UI state; components must render under SearchUIProvider.
 const SearchUIContext = createContext<SearchUIContextValue | null>(null);
 
 export function SearchUIProvider({ children }: { children: React.ReactNode }) {

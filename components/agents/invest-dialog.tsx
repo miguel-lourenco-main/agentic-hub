@@ -53,6 +53,7 @@ export function InvestDialog({
     }, 3000);
   };
 
+  // Estimated share count from the entered SOL amount; no fees or slippage are modeled.
   const shares = amount ? Number(amount) / pricePerShare : 0;
 
   // Deterministic mini trend for the market-cap tile (static-export safe)

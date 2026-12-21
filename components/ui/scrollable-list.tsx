@@ -99,12 +99,14 @@ export function ScrollableList({ children, className }: ScrollableListProps) {
     };
   }, []);
 
+  // Start at the left edge on mount.
   useEffect(() => {
     if (containerRef.current) {
       containerRef.current.scrollLeft = 0;
     }
   }, []);
 
+  // Mouse drag-to-scroll; native touch scrolling is handled by overflow-x-scroll.
   const onMouseDown = (e: React.MouseEvent) => {
     if (!containerRef.current || isScrolling) return;
     
@@ -137,6 +139,7 @@ export function ScrollableList({ children, className }: ScrollableListProps) {
     
     if (!containerRef.current || isScrolling) return;
     
+    // Inertia: keep scrolling with the last drag velocity, decaying until it's negligible.
     let currentVelocity = velocity;
     const decayRate = 0.95;
     

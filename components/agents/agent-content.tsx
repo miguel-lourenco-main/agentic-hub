@@ -61,6 +61,7 @@ interface AgentContentProps {
 
 export function AgentContent({ agent, metricsData }: AgentContentProps) {
   const router = useRouter();
+  // This agent's node in the Agent Core graph (-1 when it has no node).
   const nodeIndex = findNodeIndexById(agent.id);
   return (
     <main className="relative mx-auto max-w-6xl px-4 pb-24 pt-24 sm:px-6">
@@ -232,7 +233,7 @@ export function AgentContent({ agent, metricsData }: AgentContentProps) {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="min-h-[500px]">
-                  {/* Third-party UI will be embedded here */}
+                  {/* Third-party agent UI; the sandbox attribute limits what the embedded page can do. */}
                   <div className="rounded-lg border hairline h-full w-full flex items-center justify-center text-muted-foreground">
                     <iframe
                       src={agent.embedUrl}

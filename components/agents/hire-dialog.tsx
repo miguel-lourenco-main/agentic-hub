@@ -53,8 +53,10 @@ export function HireDialog({ agentName, billing, children }: HireDialogProps) {
     }, 2500);
   };
 
+  // Price = rate × requested credits; the input is a string, so parse it first.
   const totalPrice = billing.rate * parseInt(amount || "0");
 
+  // Label for the "1 credit = N unit" tooltip, derived from the billing model.
   const getUnitLabel = () => {
     switch (billing.model) {
       case "per unit":
@@ -123,6 +125,7 @@ export function HireDialog({ agentName, billing, children }: HireDialogProps) {
               {totalPrice.toFixed(6)} {billing.currency}
             </div>
           </div>
+          {/* Display-only: a fixed illustrative fee, not computed from the transaction. */}
           <p className="flex items-center justify-between text-xs text-muted-foreground">
             <span>Network fee</span>
             <span className="font-mono">0.000005 SOL</span>

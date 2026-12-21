@@ -54,6 +54,7 @@ export function AgentMetrics({ data, agent }: { data: MetricsData; agent?: Agent
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       {metricConfigs.map(config => {
         const metric = data[config.key];
+        // Green for good movement; invertTrend flips "good" for metrics where lower is better.
         const isPositive = config.invertTrend
           ? metric.change <= 0
           : metric.change >= 0;

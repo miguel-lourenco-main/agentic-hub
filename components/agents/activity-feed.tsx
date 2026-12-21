@@ -7,6 +7,7 @@ import { getActivityFeed } from "@/data/activity"
 import { cn } from "@/lib/utils"
 
 export function ActivityFeed({ agentId }: { agentId: string }) {
+  // Latest 8 events for this agent; the card is hidden entirely when there are none.
   const events = getActivityFeed(agentId, 8)
   if (events.length === 0) return null
 

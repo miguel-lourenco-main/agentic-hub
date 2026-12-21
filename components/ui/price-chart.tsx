@@ -11,6 +11,7 @@ interface PriceChartProps {
   className?: string
 }
 
+// SVG viewBox units. Y is inverted and padded: min maps to y=92, max to y=14.
 const W = 100
 const H = 100
 const STROKE = "#F7931A"
@@ -36,6 +37,7 @@ export function PriceChart({ data, height = 220, className }: PriceChartProps) {
     .join(" ")
   const area = `${line} L${W},${H} L0,${H} Z`
 
+  // Snap the hover marker to the nearest data point by horizontal position.
   const handleMove = (e: React.MouseEvent) => {
     const rect = containerRef.current?.getBoundingClientRect()
     if (!rect) return

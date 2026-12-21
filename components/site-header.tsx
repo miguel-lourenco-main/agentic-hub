@@ -21,8 +21,10 @@ const NAV = [
 
 export function SiteHeader() {
   const pathname = usePathname();
+  // Search replaces the nav only on /agents; stripBasePath keeps this correct under a sub-path.
   const showSearch = /^\/agents\/?$/.test(stripBasePath(pathname ?? ""));
   const { isTransitioning, setIsTransitioning } = useSearchUI();
+  // Keep the search slot mounted while a transition into or out of search is in flight.
   const hasSearchSlot = showSearch || isTransitioning;
   const [scrolled, setScrolled] = useState(false);
 

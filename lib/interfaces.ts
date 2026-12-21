@@ -1,3 +1,5 @@
+// Core marketplace agent record. `billing.rate` (in `billing.currency`, SOL in the
+// mock data) drives the price filters; `embedUrl` feeds the detail page's iframe.
 export interface Agent {
   id: string;
   name: string;
@@ -32,6 +34,7 @@ export interface Agent {
   averageRating: number;
 }
 
+// Dashboard metrics; `change` is a signed percent delta shown next to each total.
 export interface MetricsData {
   revenue: {
     total: number;
@@ -67,6 +70,7 @@ export interface PricePoint {
   v: number;
 }
 
+// One row in the live activity feed; `amountSol` is the hire or investment size.
 export interface ActivityEvent {
   id: string;
   type: "hire" | "invest";
